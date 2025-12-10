@@ -1,55 +1,48 @@
 package bts.sio.azurimmo.model;
 
+import java.util.UUID;
+
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.Getter;
 //import lombok.Data;
+import lombok.Setter;
 
 
-//@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "batiment")
 public class Batiment {
 
 	
-		 @Id
-		 @GeneratedValue(strategy = GenerationType.IDENTITY)
-		 private Long id;
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-		 @Column(name="adresse")
-		 private String adresse;
+    @Convert(converter = UuidBinaryConverter.class)
+    @Column(name = "uuid", columnDefinition = "BINARY(16)", unique = true, nullable = false, updatable = false)
+    private UUID uuid;
 
-		 @Column(name="ville")
-		 private String ville;
+    @Column(name="adresse")
+    private String adresse;
 
-		public Long getId() {
-			return id;
-		}
+    @Column(name="ville")
+    private String ville;
 
-		public void setId(Long id) {
-			this.id = id;
-		}
-
-		public String getAdresse() {
-			return adresse;
-		}
-
-		public void setAdresse(String adresse) {
-			this.adresse = adresse;
-		}
-
-		public String getVille() {
-			return ville;
-		}
-
-		public void setVille(String ville) {
-			this.ville = ville;
-		}
-		 
-		 
+    @PrePersist
+    public void generateUuid() {
+        if (this.uuid == null) {
+            this.uuid = UUID.randomUUID();
+        }
+    }
+	
 		 
 	
 

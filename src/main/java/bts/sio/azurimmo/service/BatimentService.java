@@ -2,6 +2,7 @@ package bts.sio.azurimmo.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,11 +26,11 @@ public class BatimentService {
     }*/
 	
 	public Batiment saveBatiment(Batiment batiment) {
-        if (batiment.getId() == 0) {
-            batiment.setId(null);  // Ignorer l'ID et laisser la base gérer
-        }
-        return batimentRepository.save(batiment);
-    }
+	    // JPA gère automatiquement création vs mise à jour
+	    // Si id est null → INSERT
+	    // Si id existe → UPDATE
+	    return batimentRepository.save(batiment);
+	}
     
     public List<Batiment> findByVille(String ville) {
         return batimentRepository.findByVille(ville);
@@ -41,6 +42,9 @@ public class BatimentService {
     
     public Optional<Batiment> findBatiment(Long id) {
         return batimentRepository.findById(id);
+    }
+    public Optional<Batiment> findByUuid(UUID uuid) {
+        return batimentRepository.findByUuid(uuid);
     }
 
 
