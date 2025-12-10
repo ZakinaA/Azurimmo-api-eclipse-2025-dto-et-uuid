@@ -1,5 +1,7 @@
 package bts.sio.azurimmo.controller;
 
+import bts.sio.azurimmo.dto.BatimentDto;
+import bts.sio.azurimmo.mapper.BatimentMapper;
 import bts.sio.azurimmo.model.Appartement;
 import bts.sio.azurimmo.model.Batiment;
 import bts.sio.azurimmo.service.BatimentService;
@@ -16,6 +18,18 @@ public class BatimentController {
 
     @Autowired
     private BatimentService batimentService;
+    
+    @Autowired
+    private BatimentMapper batimentMapper;
+    
+    // Consulter un batiment et ses appartements
+    @GetMapping("/uuid/{uuid}/appartements")
+    public BatimentDto getBatimentEtAppartements(@PathVariable UUID uuid) {
+        Batiment batiment = batimentService.findByUuid(uuid)
+            .orElseThrow(() -> new RuntimeException("Batiment not found"));
+        return batimentMapper.toDTO(batiment);
+    }
+    
 
     // Lister tous les bâtiments
     @GetMapping

@@ -1,13 +1,16 @@
 package bts.sio.azurimmo.model;
 
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -44,6 +47,7 @@ public class Batiment {
     }
 	
 		 
-	
+    @OneToMany(mappedBy = "batiment", fetch = FetchType.LAZY)
+    private List<Appartement> appartements;
 
 }
